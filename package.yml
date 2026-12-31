@@ -1,0 +1,18 @@
+package: shiery.moviepilot
+version: 3.4.1
+name: MoviePilot
+description: 影视自动化平台：订阅、搜索、下载、整理、刮削与媒体库刷新，可与 Rex 追剧订阅联动
+author: jxxghp (LazyCat packaging by shiery)
+homepage: https://github.com/jxxghp/MoviePilot
+license: GPL-3.0
+min_os_version: 1.5.0
+locales:
+  zh-CN:
+    name: MoviePilot 影视自动化
+    description: 影视自动化平台：订阅、搜索、下载、整理、刮削与媒体库刷新，可与 Rex 追剧订阅联动。
+  en-US:
+    name: MoviePilot
+    description: Media automation platform with subscriptions, search, download, organize, scrape and library refresh.
+permissions:
+  required:
+    - net.internet
