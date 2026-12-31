@@ -1,0 +1,40 @@
+version: 1
+
+project:
+  root: .
+  build_config: lzc-build.yml
+  package_file: package.yml
+  output: dist/moviepilot.lpk
+  target_arch: amd64
+
+update:
+  strategy: publish
+  allow_downgrade: false
+  sync_license: false
+  version_source:
+    type: image
+    image: moviepilot
+    bump: patch
+
+build:
+  run_buildscript: false
+
+images:
+  - id: moviepilot
+    target: service
+    service: moviepilot
+    source: docker.io/jxxghp/moviepilot-v3
+    channel: custom
+    sort: created
+    tag_regex: '^\d+\.\d+\.\d+$'
+    delivery:
+      mode: direct
+
+stores:
+  official:
+    enabled: false
+  private:
+    enabled: true
+    skip_if_version_exists: true
+    name: MoviePilot
+    summary: 影视自动化平台（订阅、搜索、下载、整理、刮削与媒体库刷新），可与 Rex 追剧订阅联动。
